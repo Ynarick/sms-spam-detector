@@ -20,3 +20,7 @@ def predict(message: Message):
     proba = dict(zip(model.classes_, model.predict_proba([message.text])[0]))
     spam = float(proba["spam"])
     return {"label": "spam" if spam >= 0.5 else "ham", "spam_probability": round(spam, 4)}
+
+@app.get("/")
+def home():
+    return {"message": "API de détection de spam SMS", "documentation": "/docs"}
