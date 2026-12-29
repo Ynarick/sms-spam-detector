@@ -27,3 +27,11 @@ Données anciennes et en anglais : le modèle ne détecte pas de façon fiable l
 
 ## Données
 SMS Spam Collection (Almeida et Hidalgo), UCI Machine Learning Repository, licence CC BY 4.0.
+
+## Membres du groupe
+- ANDRIANARIVO Yves Narindra Erick : mise en place et déploiement
+- RAZAFIMAHARAVO Tantelinirina : tests
+- ANDRIAHARILALA Solofoniaina Arno : explication du pipeline
+- RANDRIANARIJAONA Mamonjihajaina Miandry : interface
+- RAMANANTSITOHAINA Mahefa Fiderana : API
+- RAHERIMALALA Rinasoa Michèle : résultats
