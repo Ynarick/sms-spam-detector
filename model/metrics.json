@@ -1,0 +1,42 @@
+{
+  "messages": 5171,
+  "test": 1035,
+  "accuracy": 0.9768,
+  "confusion_matrix_ham_spam": [
+    [
+      904,
+      0
+    ],
+    [
+      24,
+      107
+    ]
+  ],
+  "report": {
+    "ham": {
+      "precision": 0.9741379310344828,
+      "recall": 1.0,
+      "f1-score": 0.9868995633187773,
+      "support": 904.0
+    },
+    "spam": {
+      "precision": 1.0,
+      "recall": 0.816793893129771,
+      "f1-score": 0.8991596638655462,
+      "support": 131.0
+    },
+    "accuracy": 0.9768115942028985,
+    "macro avg": {
+      "precision": 0.9870689655172413,
+      "recall": 0.9083969465648856,
+      "f1-score": 0.9430296135921618,
+      "support": 1035.0
+    },
+    "weighted avg": {
+      "precision": 0.9774112943528236,
+      "recall": 0.9768115942028985,
+      "f1-score": 0.9757943200063393,
+      "support": 1035.0
+    }
+  }
+}

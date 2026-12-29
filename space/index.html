@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Détecteur de spam SMS</title>
+<style>
+:root{color-scheme:light dark;--bg:#e8eef2;--fg:#14232e;--box:#fff;--accent:#1d5f8a;--bad:#a8261b;--good:#19704a}
+@media(prefers-color-scheme:dark){:root{--bg:#101b23;--fg:#e8eef2;--box:#1a2a35;--accent:#2f7fb0;--bad:#ff8a7d;--good:#6fd3a4}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:34rem;margin:auto;padding:1.5rem}
+textarea,button{width:100%;box-sizing:border-box;font:inherit;border-radius:.6rem;padding:.8rem}
+textarea{background:var(--box);color:var(--fg);border:1px solid var(--accent)}
+button{margin-top:.6rem;background:var(--accent);color:#fff;border:0}
+#result{font-size:1.3rem;font-weight:600}.spam{color:var(--bad)}.ham{color:var(--good)}
+</style></head><body>
+<h1>Ce SMS est-il un spam ?</h1>
+<p>Collez un message en anglais.</p>
+<textarea id="text" rows="5">Congratulations! You won a free prize. Call now to claim.</textarea>
+<button id="go">Analyser le message</button>
+<p id="result" aria-live="polite"></p>
+<script>
+const API_URL = "https://VOTRE-SERVICE.onrender.com"; // à remplacer
+const out = document.getElementById("result");
+document.getElementById("go").onclick = async () => {
+  const text = document.getElementById("text").value.trim();
+  if (!text) { out.textContent = "Écrivez d’abord un message."; return; }
+  out.className = ""; out.textContent = "Analyse en cours (jusqu’à 1 minute au réveil du serveur)…";
+  try {
+    const r = await fetch(API_URL + "/predict", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text})});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    out.className = d.label;
+    out.textContent = (d.label === "spam" ? "Spam" : "Message normal") + " (probabilité de spam : " + (d.spam_probability*100).toFixed(1) + " %)";
+  } catch (e) { out.textContent = "L’API ne répond pas. Vérifiez son adresse, puis réessayez."; }
+};
+</script></body></html>
