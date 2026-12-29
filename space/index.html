@@ -14,6 +14,7 @@ button{margin-top:.6rem;background:var(--accent);color:#fff;border:0}
 <p>Collez un message en anglais.</p>
 <textarea id="text" rows="5">Congratulations! You won a free prize. Call now to claim.</textarea>
 <button id="go">Analyser le message</button>
+<button id="ex" type="button">Essayer un message normal</button>
 <p id="result" aria-live="polite"></p>
 <script>
 const API_URL = "https://sms-spam-detector-9ibh.onrender.com";
@@ -29,5 +30,9 @@ document.getElementById("go").onclick = async () => {
     out.className = d.label;
     out.textContent = (d.label === "spam" ? "Spam" : "Message normal") + " (probabilité de spam : " + (d.spam_probability*100).toFixed(1) + " %)";
   } catch (e) { out.textContent = "L’API ne répond pas. Vérifiez son adresse, puis réessayez."; }
+};
+document.getElementById("ex").onclick = () => {
+ document.getElementById("text").value = "Hey, are we still meeting tomorrow at 10?";
+ out.textContent = "";
 };
 </script></body></html>
